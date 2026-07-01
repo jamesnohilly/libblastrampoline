@@ -69,6 +69,8 @@ __attribute__((always_inline)) inline uintptr_t get_forward_name_idx() {
     asm("\t movq %%r10,%0" : "=r"(idx));
 #elif defined(ARCH_loongarch64)
     asm("\t move %0, $t8" : "=r"(idx));
+#elif defined(ARCH_s390x)
+    asm("\t lgr %0, %%r1" : "=r"(idx));
 #else
 #error "Unrecognized ARCH for `get_forward_name_idx()`"
 #endif
